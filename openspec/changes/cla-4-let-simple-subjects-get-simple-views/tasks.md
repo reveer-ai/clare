@@ -16,8 +16,8 @@
 
 ## 4. Try it
 
-- [ ] 4.1 In a scratch git project with `0.3.0` installed from the packed tarball (`npm pack`, then `npx ./clare-ai-0.3.0.tgz init`), run the skill in Claude Code and in at least one `.agents/skills/` assistant (such as Codex) on a simple subject ("what a semver minor bump means") and on one with moving parts (clare's release workflow). Verify the simple one gets a short, mostly-text page, the other still gets a visual or interactive one, and both are written to `clare/` as HTML, checked and opened
-- [ ] 4.2 Open each page from disk with the network off and verify it displays fully and names its subject and sources. Note the results from 4.1 and 4.2 in the PR, including anything that suggests tuning the new point
+- [x] 4.1 In a scratch git project with `0.3.0` installed from the packed tarball (`npm pack`, then `npx ./clare-ai-0.3.0.tgz init`), run the skill in Claude Code and in at least one `.agents/skills/` assistant (such as Codex) on a simple subject ("what a semver minor bump means") and on one with moving parts (clare's release workflow). Verify the simple one gets a short, mostly-text page, the other still gets a visual or interactive one, and both are written to `clare/` as HTML, checked and opened
+- [x] 4.2 Open each page from disk with the network off and verify it displays fully and names its subject and sources. Note the results from 4.1 and 4.2 in the PR, including anything that suggests tuning the new point
 
 ## Workflow follow-up
 
