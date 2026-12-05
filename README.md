@@ -36,7 +36,7 @@ Ask your assistant to explain something:
 
 Or ask for clare by name, such as "use clare to explain the auth flow". With no subject, clare explains what you've just been working on if that's clear, and asks if it isn't.
 
-Each explanation is one self-contained HTML file in `clare/` at the project root, such as `clare/auth-flow.html`. clare opens it for you when your assistant can run commands. It works from disk, offline. clare doesn't change your `.gitignore`, so you decide whether to commit them.
+Each explanation is one self-contained HTML file in `clare/` at the project root, such as `clare/auth-flow.html`. It's as simple as the subject allows: a few lines when that's enough, or a diagram or something to try when that shows it better. clare opens it for you when your assistant can run commands. It works from disk, offline. clare doesn't change your `.gitignore`, so you decide whether to commit them.
 
 ## License
 

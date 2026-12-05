@@ -7,8 +7,8 @@
 
 ## 2. Release and docs
 
-- [ ] 2.1 Set `version` to `0.3.0` in `package.json` and verify `node bin/clare.js --version` prints `0.3.0`
-- [ ] 2.2 Add one sentence to the Use section of `README.md`: a view is as simple as the subject allows, from a few lines to an interactive page. Verify it matches the skill
+- [x] 2.1 Set `version` to `0.3.0` in `package.json` and verify `node bin/clare.js --version` prints `0.3.0`
+- [x] 2.2 Add one sentence to the Use section of `README.md`: a view is as simple as the subject allows, from a few lines to an interactive page. Verify it matches the skill
 
 ## 3. Project record
 
