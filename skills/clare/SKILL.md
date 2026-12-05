@@ -1,6 +1,6 @@
 ---
 name: clare
-description: clare gets a subject across as effectively and efficiently as possible, as a single visual HTML page. Use when the user runs clare or asks for it by name, or asks for something to be explained, shown, "clared", or conveyed some other way.
+description: clare gets a subject across as effectively and efficiently as possible, as a single HTML page. Use when the user runs clare or asks for it by name, or asks for something to be explained, shown, "clared", or conveyed some other way.
 ---
 
 # clare
@@ -23,6 +23,7 @@ How to present the subject is your call. Before you decide, weigh:
 
 - What does the reader most need to understand, and what can be left out?
 - What form would get this subject across best? Don't reach for the same one every time.
+- What's the least this page needs? A few well-set lines can be the whole page. Build more only when it gets the subject across better.
 - Could they see it or try it, instead of reading about it?
 - Would someone who only glances at the top leave with the main point?
 - Does every word earn its place? Which ones can go?
