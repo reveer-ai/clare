@@ -2,8 +2,8 @@
 
 ## 1. The skill
 
-- [ ] 1.1 In `skills/clare/SKILL.md`, drop "visual" from the description and leave the rest of it unchanged. Verify by reading it against `specs/explain` (Explain skill) and that `npm test` passes
-- [ ] 1.2 Add the new point to weigh from design.md right after the point about form, and change nothing else in the body. Verify by reading the skill against `specs/explain`: the point is there, a few well-set lines can be the whole page, the page must still be one HTML file, and no rule assigns a form to a kind of subject. Then check it against the principles in `edda/vision.md`
+- [x] 1.1 In `skills/clare/SKILL.md`, drop "visual" from the description and leave the rest of it unchanged. Verify by reading it against `specs/explain` (Explain skill) and that `npm test` passes
+- [x] 1.2 Add the new point to weigh from design.md right after the point about form, and change nothing else in the body. Verify by reading the skill against `specs/explain`: the point is there, a few well-set lines can be the whole page, the page must still be one HTML file, and no rule assigns a form to a kind of subject. Then check it against the principles in `edda/vision.md`
 
 ## 2. Release and docs
 
