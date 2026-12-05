@@ -12,7 +12,7 @@
 
 ## 3. Project record
 
-- [ ] 3.1 Update "What a view is" in `edda/vision.md`: a view can be as simple as a few lines of text and is still one HTML file, and clare doesn't write other formats or answer in the chat instead of writing a view (owner, 2026-12-04, CLA-4). Verify nothing in it restates the skill's wording and that `edda/index.md` still describes `vision.md` accurately
+- [x] 3.1 Update "What a view is" in `edda/vision.md`: a view can be as simple as a few lines of text and is still one HTML file, and clare doesn't write other formats or answer in the chat instead of writing a view (owner, 2026-12-04, CLA-4). Verify nothing in it restates the skill's wording and that `edda/index.md` still describes `vision.md` accurately
 
 ## 4. Try it
 

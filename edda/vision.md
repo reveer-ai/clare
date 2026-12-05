@@ -20,6 +20,8 @@ You give clare a subject: an idea, a change, a system, a codebase. clare decides
 
 Each explanation clare generates is a **view**: one self-contained HTML file, with everything it needs inline and nothing fetched, so it opens from disk and keeps working. The agent checks a view before handing it over, and opens it for the user where it can. Views go in `clare/` at the project root (the repository root, or the working directory outside one), one file per subject. clare leaves `.gitignore` alone, so each project decides whether to commit them. (Owner, 2026-11-20, CLA-3.)
 
+A view is as simple as its subject allows. When a few well-set lines get the subject across, that is the whole view, and it is still an HTML file. clare doesn't write Markdown or other formats, and it doesn't answer in the chat instead of writing a view, so every explanation looks, opens and is checked the same way. (Owner, 2026-12-04, CLA-4. Markdown files and chat answers for simple subjects were considered and rejected for that consistency.)
+
 The skill that makes a view prompts the agent's judgment rather than instructing it. It gives the agent points to weigh, drawn from the principles below, and sets only the rules that keep a view portable and checkable. It never says how to build a page or which form suits which kind of subject. (CLA-3.)
 
 ## Principles
