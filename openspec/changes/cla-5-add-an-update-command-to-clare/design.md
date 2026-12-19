@@ -10,6 +10,7 @@ See proposal.md for why and what. What the design builds on:
   - `npx clare-ai` runs a copy installed globally or in the project, even an older one. `npx clare-ai@latest` always runs the latest.
   - `npm install clare-ai@<version>` keeps a dependency in its section, such as `devDependencies`, but rewrites its range to `^<version>`. With `--save-exact` it writes `<version>`, and with `--no-save-exact --save-prefix=~` it writes `~<version>`.
   - `npm exec --yes --package=clare-ai@<version> -- clare init` runs that version's `init`, using the project's copy when that copy is the version asked for.
+  - npm prints `***` in place of anything shaped like a secret, such as a UUID, even inside a path, so `npm root -g` can print a masked path (seen 2026-12-19). There's no setting to turn this off.
 - **CI runs on Linux only**, but `init` already supports Windows, so `update` should too.
 
 ## Goals / Non-Goals
@@ -35,7 +36,7 @@ See proposal.md for why and what. What the design builds on:
 
 | Copy | Present when | Updated with |
 |---|---|---|
-| The global command | The running `bin/clare.js`, with symlinks resolved, is inside `<npm root -g>/clare-ai` | `npm install -g clare-ai@<version>` |
+| The global command | The running `bin/clare.js`, with symlinks resolved, is inside `<npm root -g>/clare-ai`, where each `***` in npm's answer matches part of one path segment | `npm install -g clare-ai@<version>` |
 | The project's dependency | The current directory's `package.json` lists `clare-ai` in `dependencies`, `devDependencies` or `optionalDependencies` | `npm install clare-ai@<version>`, keeping its style (decision 4) |
 | The project's skills | `.agents/skills/` holds a folder named `clare` or starting with `clare-` | `npm exec --yes --package=clare-ai@<version> -- clare init` |
 
@@ -59,7 +60,7 @@ Replacing the global install while it runs is safe. `bin/clare.js` is one file t
 
 `0.3.0` becomes `0.4.0` (`--save-exact`). `~0.3.0` becomes `~0.4.0`, and `^0.3.0` becomes `^0.4.0` (`--no-save-exact --save-prefix=~` or `^`). The prefix is always passed, so a project's npm settings can't change it.
 
-Any other spec is left alone: a tag such as `latest`, `*`, a range with operators, a URL, a git spec, `file:` or `workspace:`. `update` prints that it left it, and why, then goes on to the skills. Rewriting those would override a choice the project made deliberately.
+Any other spec is left alone: a tag such as `latest`, `*`, a range with operators, a URL, a git spec, `file:` or `workspace:`. `update` prints that it left it, and why, then goes on to the skills. If that dependency is the only copy present, `update` prints that and exits 0 without contacting npm, since there's nothing to install. Rewriting those would override a choice the project made deliberately.
 
 A dependency already on the version is still installed. That leaves `package.json` unchanged and puts the lockfile back in step if it had drifted. Skipping it would mean reading the lockfile.
 

@@ -40,7 +40,9 @@ These are the owner's intent for how clare behaves. clare's skills will turn the
 
 An **npm package containing a set of skills** that coding assistants pick up and use. It is assistant-agnostic: it must work with most coding assistants, not only Claude. Nothing in it may depend on one vendor's tools or formats. (Decided 2026-11-17; a Claude Code plugin was considered and rejected for this reason.)
 
-The package is `clare-ai`, because the npm name `clare` belongs to an unrelated package. Its command is `clare`. A project installs clare with `npx clare-ai init`, which copies clare's skills into `.agents/skills/`, the shared location that Codex, Copilot, Cursor, Gemini CLI and others read. It touches only clare's own folders there. Running it again (`npx clare-ai@latest init`) is how a project updates.
+The package is `clare-ai`, because the npm name `clare` belongs to an unrelated package. Its command is `clare`. A project installs clare with `npx clare-ai init`, which copies clare's skills into `.agents/skills/`, the shared location that Codex, Copilot, Cursor, Gemini CLI and others read. It touches only clare's own folders there.
+
+`clare update` (`npx clare-ai update`) is how a project updates: it moves the global `clare` command (when that's what ran), the project's `clare-ai` dependency and the project's clare skills to the latest version on npm. It uses npm only; other package managers aren't supported. (Decided 2026-12-17, CLA-5.) Every clare skill is named `clare` or `clare-<name>`, which is how `update` recognises clare's skills in a project.
 
 Claude Code reads only `.claude/skills/`, never `.agents/skills/`. So when a project has a `.claude/` folder, `init` also links `.claude/skills/<skill>` to the `.agents/skills/` copy: one copy, which Claude Code finds too. That link is the package's only assistant-specific path, and nothing depends on it. (Decided 2026-11-18, CLA-2. Copying into `.claude/skills/` was rejected because two copies drift apart.)
 
