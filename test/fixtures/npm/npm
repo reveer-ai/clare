@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// A stand-in for npm, put first on PATH by test/update.test.js. It logs each
+// call and acts it out without touching the registry or global packages:
+//   STAND_IN_NPM_LOG     file that gets one JSON line per call: { args, cwd }
+//   STAND_IN_NPM_LATEST  what `npm view clare-ai@latest version` answers
+//   STAND_IN_NPM_ROOT    what `npm root -g` answers
+//   STAND_IN_NPM_FAIL    comma-separated calls to fail: view, global, install, exec
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+const env = process.env;
+const checkoutBin = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'bin', 'clare.js');
+
+if (env.STAND_IN_NPM_LOG) {
+  fs.appendFileSync(env.STAND_IN_NPM_LOG, `${JSON.stringify({ args, cwd: process.cwd() })}\n`);
+}
+
+const call =
+  args[0] === 'view' ? 'view'
+  : args[0] === 'root' ? 'root'
+  : args[0] === 'install' && args.includes('-g') ? 'global'
+  : args[0] === 'install' ? 'install'
+  : args[0] === 'exec' ? 'exec'
+  : null;
+
+if (call === null) {
+  process.stderr.write(`stand-in npm: unexpected call: npm ${args.join(' ')}\n`);
+  process.exit(2);
+}
+
+if ((env.STAND_IN_NPM_FAIL ?? '').split(',').includes(call)) {
+  process.stderr.write(`npm error stand-in npm was told to fail: npm ${args.join(' ')}\n`);
+  process.exit(1);
+}
+
+if (call === 'view') {
+  console.log(env.STAND_IN_NPM_LATEST);
+} else if (call === 'root') {
+  console.log(env.STAND_IN_NPM_ROOT);
+} else if (call === 'install') {
+  // Write the spec the way npm would: same section, range style from the flags.
+  const spec = args.find((arg) => arg.startsWith('clare-ai@'));
+  const version = spec.slice('clare-ai@'.length);
+  const prefixArg = args.find((arg) => arg.startsWith('--save-prefix='));
+  const range = args.includes('--save-exact') ? version : `${prefixArg ? prefixArg.split('=')[1] : '^'}${version}`;
+
+  const pkgPath = path.join(process.cwd(), 'package.json');
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+  const section = ['dependencies', 'devDependencies', 'optionalDependencies'].find((s) => pkg[s]?.['clare-ai']) ?? 'dependencies';
+  pkg[section] = { ...pkg[section], 'clare-ai': range };
+  fs.writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
+  fs.writeFileSync(
+    path.join(process.cwd(), 'package-lock.json'),
+    `${JSON.stringify({ packages: { 'node_modules/clare-ai': { version } } }, null, 2)}\n`,
+  );
+  console.log(`added 1 package (stand-in clare-ai@${version})`);
+} else if (call === 'exec') {
+  // Act as the requested version's `clare init` by running this checkout's.
+  const r = spawnSync(process.execPath, [checkoutBin, 'init'], { stdio: 'inherit' });
+  process.exit(r.status ?? 1);
+} else {
+  console.log(`changed 1 package (stand-in global ${args.at(-1)})`);
+}

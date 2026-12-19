@@ -16,6 +16,10 @@ test('the package ships at least one skill', () => {
 });
 
 for (const name of names) {
+  test(`${name}: is named clare or clare-<name>, so update recognises it in a project`, () => {
+    assert.ok(name === 'clare' || name.startsWith('clare-'), name);
+  });
+
   test(`${name}: frontmatter has only name and description, and name matches the folder`, () => {
     const text = fs.readFileSync(path.join(skillsDir, name, 'SKILL.md'), 'utf8');
     const match = text.match(/^---\n([\s\S]*?)\n---\n/);

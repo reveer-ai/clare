@@ -18,13 +18,31 @@ Note the package name: it's **`clare-ai`**. The `clare` package on npm is unrela
 
 Claude Code reads only `.claude/skills/`. If your project has a `.claude/` folder, `init` also links `.claude/skills/<skill>` to the copy in `.agents/skills/`, so there's still one copy. If you add `.claude/` later, run `init` again.
 
-To update, run the latest version:
+## Update
+
+In your project:
 
 ```sh
-npx clare-ai@latest init
+npx clare-ai update
 ```
 
-This replaces clare's skill folders, including any edits you made to them.
+If you installed clare globally with `npm install -g clare-ai`, `clare update` works too.
+
+`update` asks npm for the latest version of clare, then updates each of these that's there, in this order:
+
+1. The global `clare` command, when that's the one you ran.
+2. Your project's `clare-ai` dependency, when `package.json` lists it. npm updates `package.json` and the lockfile, and the dependency keeps its style: `^0.3.0` becomes `^0.4.0`, `~0.3.0` becomes `~0.4.0`, and a pinned `0.3.0` becomes `0.4.0`. Any other spec, such as `latest` or a URL, is left for you to change.
+3. Your project's clare skills, using the new version's `init`. This replaces clare's skill folders, including any edits you made to them.
+
+If a step fails, `update` stops there and says what it had already updated, and your skills stay as they were. It uses npm only, so in a project that uses another package manager it may add a `package-lock.json`.
+
+`update` arrived in clare 0.4.0. If your copy is older, update once with:
+
+```sh
+npx clare-ai@latest update
+```
+
+and if you installed it globally, with `npm install -g clare-ai@latest`.
 
 ## Use
 
