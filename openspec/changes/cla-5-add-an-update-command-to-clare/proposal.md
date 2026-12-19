@@ -47,7 +47,4 @@ None.
 - **It bumps a `clare-ai` dependency** in `package.json` and the lockfile (owner, 2026-12-17).
 - **npm only, and a small change** (owner, 2026-12-17).
 - **The dependency keeps its style, and the skills are updated last, after the other steps succeed** (owner, 2026-12-19).
-
-## Open questions
-
-1. **Should it warn before replacing skills someone has edited?** Recommended: no, the same as `init`, which the README already says replaces edits. The design assumes this.
+- **No warning before replacing skills someone has edited**, the same as `init` (owner, 2026-12-19).

@@ -85,7 +85,7 @@ The command is about 100 lines beside `init`, using only `node:child_process` an
 
 ### 8. Edited skills are replaced without asking
 
-`update` installs through `init`, which replaces clare's skill folders, as the README already says. This follows the proposal's recommendation. The owner hasn't ruled on its open question yet, and asking first would change `init` as well as `update`.
+`update` installs through `init`, which replaces clare's skill folders, as the README already says. No warning is needed (owner, 2026-12-19).
 
 ### 9. Tests use a stand-in npm
 
