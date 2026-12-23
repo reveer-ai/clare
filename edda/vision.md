@@ -24,6 +24,21 @@ A view is as simple as its subject allows. When a few well-set lines get the sub
 
 The skill that makes a view prompts the agent's judgment rather than instructing it. It gives the agent points to weigh, drawn from the principles below, and sets only the rules that keep a view portable and checkable. It never says how to build a page or which form suits which kind of subject. (CLA-3.)
 
+## The workflow
+
+clare will also carry work between a user and an agent, through a spec-driven workflow that is the owner's alternative to OpenSpec (owner, 2026-12-22). `clare` gets a subject across to the user; the workflow gets what the user wants across to the agent too, and keeps the two aligned until the work is done. It covers anything delegated to an agent, from a complex software change to someone's taxes, and the user can be another agent. None of it is built yet: it's planned in Linear, starting with CLA-6.
+
+It's made of **layers**. A layer can hold any number of things, so they aren't called documents or artifacts (owner, 2026-12-23):
+
+1. **Brief:** the problem and the new behavior wanted, as efficiently and effectively as possible. Sometimes that's words, but not always. ("Intent" was rejected as a name because Anthropic's SDLC uses it.)
+2. **Specs:** the full contract of requirements and behavior that the work is tested against. Always explicit, whether or not the user reads it. A change edits the project's specs in place on its branch and merges them like code, instead of writing change specs and syncing them as OpenSpec does.
+3. **Design:** how, when there are real choices to make. It can send the work back to change the brief or specs when something turns out to be impossible or difficult, and its decisions can be asked up to the user.
+4. **Implementation:** the thing itself, whether it's code or a tax return. There are no tasks: the implementing agent works out its own steps, and keeps a record of what it has done instead.
+
+Why not OpenSpec (owner, 2026-12-22): its problem-then-solution model and its specs are worth keeping, but its documents are rigid templates, very wordy, and Markdown only, and it needs installed software. It also made the owner write a proposal and design after the fact for a skill whose draft already said everything. So the workflow is skills only, readers can go as deep as they need to, and simple work uses fewer layers.
+
+How work is reviewed and approved, on pull requests or elsewhere, is out of scope and is probably flo's to answer (owner, 2026-12-22). The workflow is clare's rather than flo's because clare is the interface between an agent and its user.
+
 ## Principles
 
 1. **Choose the form for the subject.** Don't default to one format.
@@ -49,4 +64,5 @@ Claude Code reads only `.claude/skills/`, never `.agents/skills/`. So when a pro
 ## Scope
 
 - **Now:** `/clare <subject>` (or the assistant's equivalent): explain one thing, now. It's one skill, named `clare`, until more are added. clare then splits into more specific skills (owner, 2026-11-20, CLA-3 review).
+- **Next:** the workflow above, starting with the brief.
 - **Later:** explain a whole repository, part by part, and keep those views current.
